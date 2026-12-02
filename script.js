@@ -137,6 +137,20 @@ if (window.gsap && window.ScrollTrigger) {
         scrollTrigger: { trigger: ".about-photo", start: "top 80%" } }
     );
 
+    // PASS açılımı: harfler gelir, her harften İngilizce adı açılır, ardından Türkçesi belirir
+    const ac = gsap.timeline({ scrollTrigger: { trigger: ".acronym", start: "top 75%" } });
+    ac.from(".ac-letter", { yPercent: 60, autoAlpha: 0, duration: 0.7, stagger: 0.12, ease: "back.out(1.6)" });
+    gsap.utils.toArray(".ac-row").forEach((row, i) => {
+      ac.fromTo(row.querySelector(".ac-en"), { clipPath: "inset(0 100% 0 0)" }, { clipPath: "inset(0 0% 0 0)", duration: 0.8, ease: "power2.out" }, 0.45 + i * 0.22)
+        .from(row.querySelector(".ac-line"), { scaleX: 0, duration: 0.5, ease: "power2.out" }, ">-0.25")
+        .from(row.querySelector(".ac-tr"), { x: -14, autoAlpha: 0, duration: 0.5, ease: "power2.out" }, ">-0.2");
+    });
+
+    // Hakkımda: öne çıkan alanlar fosforlu kalemle çiziliyormuş gibi işaretlenir
+    gsap.utils.toArray(".about-text mark").forEach((m, i) => {
+      ScrollTrigger.create({ trigger: m, start: "top 85%", once: true, onEnter: () => setTimeout(() => m.classList.add("is-in"), 300 + i * 250) });
+    });
+
     return () => document.body.classList.remove("js-anim");
   });
 

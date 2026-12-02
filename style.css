@@ -365,8 +365,8 @@ a:hover { color: var(--forest); text-decoration-thickness: 2px; }
 }
 .process > :not(.proc-icon) { grid-column: 2; }
 .proc-icon { grid-row: 1 / span 3; width: 64px; height: 64px; overflow: visible; transition: transform 0.4s var(--ease-out); }
-.process { transition: transform 0.4s var(--ease-out), box-shadow 0.4s; }
-.process:hover { transform: translateY(-4px); box-shadow: 0 4px 8px rgb(15 42 32 / 0.06), 0 24px 40px -18px rgb(15 42 32 / 0.3); }
+.process { transition: translate 0.4s var(--ease-out), box-shadow 0.4s; }
+.process:hover { translate: 0 -4px; box-shadow: 0 4px 8px rgb(15 42 32 / 0.06), 0 24px 40px -18px rgb(15 42 32 / 0.3); }
 .process:hover .proc-icon { transform: scale(1.08) rotate(-4deg); }
 .process h3 { color: var(--forest); margin-bottom: 0.4em; }
 .process p { color: var(--ink-soft); }
@@ -818,4 +818,112 @@ a:hover { color: var(--forest); text-decoration-thickness: 2px; }
 @media (prefers-reduced-motion: reduce) {
   .js-anim .steps li:not(.is-lit) { opacity: 1; }
   .about-photo::after { animation: none; }
+}
+
+/* =========================================================
+   PASS açılımı
+   ========================================================= */
+.acronym {
+  position: relative;
+  margin-top: clamp(36px, 5vw, 56px);
+  padding: clamp(20px, 4vw, 44px) clamp(20px, 4vw, 52px);
+  background:
+    radial-gradient(70% 90% at 100% 0%, rgb(242 181 68 / 0.14), transparent 60%),
+    var(--forest);
+  border-radius: var(--radius-lg);
+  color: var(--on-dark);
+  overflow: hidden;
+}
+.ac-row {
+  display: grid;
+  grid-template-columns: clamp(58px, 8vw, 104px) minmax(0, 1fr);
+  align-items: center;
+  gap: clamp(12px, 2.4vw, 32px);
+  padding: clamp(8px, 1.2vw, 14px) 0;
+}
+.ac-row + .ac-row { border-top: 1px solid rgb(255 255 255 / 0.1); }
+.ac-letter {
+  font: 500 clamp(3.4rem, 2.2rem + 5vw, 6.4rem)/0.9 var(--font-display);
+  text-align: center;
+  transition: scale 0.5s var(--ease-out), rotate 0.5s var(--ease-out);   /* GSAP "transform" ile çakışmasın */
+}
+.ac-p  { --ac: #bfe6cf; }
+.ac-a  { --ac: var(--sun); }
+.ac-s1 { --ac: #5cc796; }
+.ac-s2 { --ac: #ffffff; }
+.ac-letter, .ac-en b { color: var(--ac); }
+.ac-body { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 18px; }
+.ac-en {
+  font: 400 clamp(1.45rem, 1.05rem + 1.8vw, 2.5rem)/1.1 var(--font-display);
+  letter-spacing: -0.01em;
+}
+.ac-en b { font-weight: 600; }
+.ac-line {
+  flex: 1 1 40px;
+  min-width: 32px;
+  max-width: 160px;
+  height: 2px;
+  background: linear-gradient(90deg, var(--ac), rgb(255 255 255 / 0.15));
+  transform-origin: left center;
+}
+.ac-tr {
+  font: 700 clamp(1.02rem, 0.95rem + 0.4vw, 1.25rem)/1.2 var(--font-body);
+  padding: 7px 14px;
+  border-radius: 999px;
+  background: rgb(255 255 255 / 0.1);
+  border: 1px solid rgb(255 255 255 / 0.16);
+  white-space: nowrap;
+}
+.ac-row:hover .ac-letter { scale: 1.1; rotate: -4deg; }
+
+@media (max-width: 560px) {
+  .ac-body { flex-direction: column; align-items: flex-start; gap: 8px; }
+  .ac-line { display: none; }
+  .ac-tr { white-space: normal; }
+}
+
+/* =========================================================
+   Hakkımda (uzun metin)
+   ========================================================= */
+.about-inner { align-items: start; }
+.about-text { max-width: 64ch; }
+.about-text p { margin-bottom: 1.1em; }
+.about-text mark {
+  color: var(--ink);
+  font-weight: 600;
+  background: linear-gradient(transparent 58%, rgb(242 181 68 / 0.5) 58%) no-repeat 0 0 / 100% 100%;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+  padding: 0 2px;
+  transition: background-size 1.2s var(--ease-out);
+}
+.js-anim .about-text mark { background-size: 0% 100%; }
+.js-anim .about-text mark.is-in { background-size: 100% 100%; }
+
+.about-belief {
+  position: relative;
+  margin-top: 1.6em;
+  padding: 22px 24px 22px 64px;
+  background: var(--mint-soft);
+  border-radius: var(--radius);
+  font: 400 clamp(1.15rem, 1.05rem + 0.4vw, 1.35rem)/1.5 var(--font-display);
+  color: var(--ink) !important;
+}
+.about-belief::before {
+  content: "";
+  position: absolute;
+  left: 22px;
+  top: 26px;
+  width: 26px;
+  height: 26px;
+  background: var(--green);
+  clip-path: path("M13 0c.8 6.9 5.7 11.8 13 13-7.3 1.2-12.2 6.1-13 13C12.2 19.1 7.3 14.2 0 13 7.3 11.8 12.2 6.9 13 0Z");
+}
+
+@media (min-width: 961px) {
+  .about-photo { position: sticky; top: 110px; }   /* uzun metin okunurken fotoğraf yanda kalır */
+}
+
+@media (max-width: 960px) {
+  .about-inner { grid-template-columns: 1fr; }   /* telefonda fotoğraf üstte, yazı altta */
 }

@@ -20,7 +20,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Next:ital,wght@0,400;0,600;0,700;1,400&family=Literata:opsz,wght@7..72,400;7..72,500;7..72,600&display=swap" rel="stylesheet">
 
-  <link rel="stylesheet" href="style.css?v=4">
+  <link rel="stylesheet" href="style.css?v=5">
 
   <!-- Google'ın hizmeti tanıması için yapılandırılmış bilgi -->
   <script type="application/ld+json">
@@ -151,7 +151,43 @@
           </div>
         </div>
 
-        <!-- Dört süreç: her birinde logodaki yıldızın ilgili kolu boyalı -->
+        <!-- PASS kısaltmasının açılımı: harfler alt alta PASS yazar, her harften İngilizce adı ve Türkçesi açılır -->
+        <div class="acronym" role="list" aria-label="PASS kısaltmasının açılımı">
+          <div class="ac-row ac-p" role="listitem">
+            <span class="ac-letter" aria-hidden="true">P</span>
+            <span class="ac-body">
+              <span class="ac-en" lang="en"><b>P</b>lanning</span>
+              <span class="ac-line" aria-hidden="true"></span>
+              <span class="ac-tr">Planlama</span>
+            </span>
+          </div>
+          <div class="ac-row ac-a" role="listitem">
+            <span class="ac-letter" aria-hidden="true">A</span>
+            <span class="ac-body">
+              <span class="ac-en" lang="en"><b>A</b>ttention</span>
+              <span class="ac-line" aria-hidden="true"></span>
+              <span class="ac-tr">Dikkat</span>
+            </span>
+          </div>
+          <div class="ac-row ac-s1" role="listitem">
+            <span class="ac-letter" aria-hidden="true">S</span>
+            <span class="ac-body">
+              <span class="ac-en" lang="en"><b>S</b>imultaneous Processing</span>
+              <span class="ac-line" aria-hidden="true"></span>
+              <span class="ac-tr">Eş Zamanlı İşlemleme</span>
+            </span>
+          </div>
+          <div class="ac-row ac-s2" role="listitem">
+            <span class="ac-letter" aria-hidden="true">S</span>
+            <span class="ac-body">
+              <span class="ac-en" lang="en"><b>S</b>uccessive Processing</span>
+              <span class="ac-line" aria-hidden="true"></span>
+              <span class="ac-tr">Ardıl İşlemleme</span>
+            </span>
+          </div>
+        </div>
+
+        <!-- Dört süreç -->
         <ul class="processes">
           <li class="process reveal">
             <svg class="proc-icon pi-plan" viewBox="0 0 64 64" aria-hidden="true"><path class="route" d="M10 50 C22 50 18 30 32 30 S44 12 54 12"/><circle class="node" cx="10" cy="50" r="4"/><circle class="node" cx="32" cy="30" r="4"/><path class="flag" d="M54 26V6l8 4-8 4"/></svg>
@@ -280,11 +316,12 @@
         <figure class="about-photo">
           <img src="images/samet-agcaer.jpg" alt="Psikolojik Danışman Samet Ağcaer" loading="lazy" width="720" height="900">
         </figure>
-        <div class="about-text reveal">
-          <h2>Hakkımda</h2>
-          <p class="about-lead">Merhaba, ben Samet Ağcaer. Psikolojik danışmanım; çocuklar, ergenler ve aileleriyle çalışıyorum.</p>
-          <p>Bir çocuk okuduğunu anlamakta, yönergeleri takip etmekte ya da dikkatini sürdürmekte zorlanıyorsa bunun nedeni çoğu zaman isteksizlik değil, bilgiyi işleme biçimidir. Bu biçimi anlamak için CAS testini kullanıyor, ardından aileyle birlikte çocuğa uygun bir destek yolu çiziyorum.</p>
-          <p>Instagram'da ailelerin evde uygulayabileceği kısa etkinlikler paylaşıyorum: <a href="https://www.instagram.com/ankaracastesti/" target="_blank" rel="noopener">@ankaracastesti</a></p>
+        <div class="about-text">
+          <h2 class="reveal">Hakkımda</h2>
+          <p class="about-lead reveal">2018 yılında Psikolojik Danışmanlık ve Rehberlik (PDR) bölümünden mezun oldum. Mezuniyetimden bu yana çalışmalarımı çocukların bilişsel becerilerinin değerlendirilmesi, geliştirilmesi ve öğrenme süreçlerinin desteklenmesi üzerine yoğunlaştırdım.</p>
+          <p class="reveal">Meslek hayatım boyunca çeşitli özel eğitim ve rehabilitasyon merkezlerinde psikolojik danışman, eğitim koordinatörü ve kurum müdürü olarak görev aldım. Bunun yanı sıra danışmanlık merkezlerinde çocuklarla bireysel çalışmalar yürüttüm.</p>
+          <p class="reveal">Çalışmalarımda özellikle <mark>öğrenme güçlüğü, dikkat eksikliği ve hiperaktivite, planlama ve çalışma belleği</mark> alanlarına odaklanıyorum. Çocukların bilişsel süreçlerini değerlendirmek amacıyla <mark>CAS (Cognitive Assessment System)</mark> testinden yararlanıyor, bilişsel becerileri geliştirmeye yönelik çalışmalarımı <mark>PASS Kuramı</mark> temelinde şekillendiriyorum.</p>
+          <p class="about-belief reveal">Her çocuğun öğrenme biçiminin ve gelişimsel ihtiyaçlarının kendine özgü olduğuna inanıyorum. Bu doğrultuda amacım, çocukların güçlü yönlerini desteklemek, zorlandıkları alanları geliştirmek ve öğrenme süreçlerinde potansiyellerini daha etkili kullanmalarına yardımcı olmaktır.</p>
         </div>
       </div>
     </section>
@@ -371,6 +408,6 @@
   <!-- Animasyon kütüphanesi (GSAP) sitenin içinde duruyor, dışarıya bağlı değil -->
   <script src="js/gsap.min.js" defer></script>
   <script src="js/ScrollTrigger.min.js" defer></script>
-  <script src="script.js?v=4" defer></script>
+  <script src="script.js?v=5" defer></script>
 </body>
 </html>
