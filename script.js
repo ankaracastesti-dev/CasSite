@@ -90,17 +90,34 @@ if (window.gsap && window.ScrollTrigger) {
       .to(".progress-fill", { scaleX: 1, ease: "none" }, 0)
       .to(".progress-star", { left: "100%", rotation: 360, ease: "none" }, 0);
 
-    // Bölümler ekrana girerken yumuşakça belirir
+    // Yardımcı: bir öğe ekrana her girdiğinde (aşağıdan ya da yukarıdan) "oynat",
+    // ekrandan tamamen çıktığında "başa sar". Böylece animasyonlar tekrar tekrar görülür.
+    const onView = (el, play, reset, start = "top 88%") => ScrollTrigger.create({
+      trigger: el, start, end: "bottom top",
+      onEnter: play, onEnterBack: play, onLeave: reset, onLeaveBack: reset
+    });
+
+    // Girişe geri dönünce PASS karelerindeki kelimeler yeniden açılır (P → Planning)
+    onView(".hero",
+      () => gsap.fromTo(".tile-rest", { clipPath: "inset(0 100% 0 0)" }, { clipPath: "inset(0 0% 0 0)", duration: 0.9, stagger: 0.15, ease: "power2.out", overwrite: true }),
+      () => gsap.set(".tile-rest", { clipPath: "inset(0 100% 0 0)" }),
+      "top top");
+
+    // Bölümler ekrana her girişte yumuşakça belirir
     gsap.set(".reveal", { autoAlpha: 0, y: 36 });
     ScrollTrigger.batch(".reveal", {
-      start: "top 88%",
-      once: true,
-      onEnter: (batch) => gsap.to(batch, { autoAlpha: 1, y: 0, duration: 0.85, stagger: 0.12, ease: "power3.out", overwrite: true })
+      start: "top 92%",
+      end: "bottom top",
+      onEnter: (batch) => gsap.to(batch, { autoAlpha: 1, y: 0, duration: 0.85, stagger: 0.12, ease: "power3.out", overwrite: true }),
+      onEnterBack: (batch) => gsap.to(batch, { autoAlpha: 1, y: 0, duration: 0.85, stagger: 0.12, ease: "power3.out", overwrite: true }),
+      onLeave: (batch) => gsap.set(batch, { autoAlpha: 0, y: 36, overwrite: true }),
+      onLeaveBack: (batch) => gsap.set(batch, { autoAlpha: 0, y: 36, overwrite: true })
     });
 
     // "Tanıdık geliyor mu?": veli cümleleri mesaj balonu gibi tek tek gelir, önce "yazıyor..." noktaları
     const bubbles = gsap.utils.toArray(".quotes li");
-    gsap.set(bubbles, { autoAlpha: 0, scale: 0.7, y: 14 });
+    const hideBubbles = () => { gsap.set(bubbles, { autoAlpha: 0, scale: 0.7, y: 14 }); bubbles.forEach((li) => li.classList.remove("is-typing")); };
+    hideBubbles();
     const chat = gsap.timeline({ paused: true });
     bubbles.forEach((li) => {
       chat
@@ -108,18 +125,20 @@ if (window.gsap && window.ScrollTrigger) {
         .to(li, { autoAlpha: 1, scale: 1, y: 0, duration: 0.45, ease: "back.out(1.8)" })
         .add(() => li.classList.remove("is-typing"), "+=0.45");
     });
-    ScrollTrigger.create({ trigger: ".quotes", start: "top 80%", once: true, onEnter: () => chat.play() });
+    onView(".quotes", () => chat.restart(), () => { chat.pause(0); hideBubbles(); }, "top 80%");
 
-    // Süreç ikonları ve "Neden" çizgileri ekrana girince bir kez oynar
+    // Süreç ikonları ve "Neden" çizgileri her girişte yeniden oynar
     gsap.utils.toArray(".proc-icon, .why-list li").forEach((el) => {
-      ScrollTrigger.create({ trigger: el, start: "top 85%", once: true, onEnter: () => el.classList.add("is-in") });
+      onView(el, () => el.classList.add("is-in"), () => el.classList.remove("is-in"), "top 85%");
     });
-    gsap.from(".why-list li", {
-      x: -24, autoAlpha: 0, duration: 0.7, stagger: 0.12, ease: "power3.out",
-      scrollTrigger: { trigger: ".why-list", start: "top 80%" }
-    });
+    const whyItems = gsap.utils.toArray(".why-list li");
+    gsap.set(whyItems, { x: -24, autoAlpha: 0 });
+    onView(".why-list",
+      () => gsap.fromTo(whyItems, { x: -24, autoAlpha: 0 }, { x: 0, autoAlpha: 1, duration: 0.7, stagger: 0.12, ease: "power3.out", overwrite: true }),
+      () => gsap.set(whyItems, { x: -24, autoAlpha: 0 }),
+      "top 80%");
 
-    // Yol haritası: kaydırdıkça çizgi dolar, adımlar sırayla yanar
+    // Yol haritası: kaydırdıkça çizgi dolar, adımlar sırayla yanar (yukarı çıkınca geri söner)
     const steps = gsap.utils.toArray(".steps li");
     gsap.fromTo(".steps-line-fill", { scaleX: 0 }, {
       scaleX: 1, ease: "none",
@@ -127,21 +146,28 @@ if (window.gsap && window.ScrollTrigger) {
         trigger: ".steps", start: "top 75%", end: "bottom 55%", scrub: 0.5,
         onUpdate: (self) => {
           steps.forEach((li, i) => li.classList.toggle("is-lit", self.progress >= i / steps.length + 0.02 || (i === 0 && self.progress > 0)));
-        }
+        },
+        onLeaveBack: () => steps.forEach((li) => li.classList.remove("is-lit"))
       }
     });
-    ScrollTrigger.create({ trigger: ".steps", start: "top 75%", onEnter: () => steps[0].classList.add("is-lit") });
+    ScrollTrigger.create({ trigger: ".steps", start: "top 75%", onEnter: () => steps[0].classList.add("is-lit"), onEnterBack: () => steps[0].classList.add("is-lit") });
 
-    // Hakkımda fotoğrafı aşağıdan yukarı açılır
-    gsap.fromTo(".about-photo img",
-      { clipPath: "inset(100% 0 0 0 round 20px)", scale: 1.1 },
-      { clipPath: "inset(0% 0 0 0 round 20px)", scale: 1, duration: 1.3, ease: "power3.out",
-        scrollTrigger: { trigger: ".about-photo", start: "top 80%" } }
-    );
+    // Hakkımda fotoğrafı her girişte aşağıdan yukarı açılır
+    gsap.set(".about-photo img", { clipPath: "inset(100% 0 0 0 round 20px)", scale: 1.1 });
+    onView(".about-photo",
+      () => gsap.fromTo(".about-photo img",
+        { clipPath: "inset(100% 0 0 0 round 20px)", scale: 1.1 },
+        { clipPath: "inset(0% 0 0 0 round 20px)", scale: 1, duration: 1.3, ease: "power3.out", overwrite: true }),
+      () => gsap.set(".about-photo img", { clipPath: "inset(100% 0 0 0 round 20px)", scale: 1.1 }),
+      "top 85%");
 
-    // Hakkımda: öne çıkan alanlar fosforlu kalemle çiziliyormuş gibi işaretlenir
+    // Hakkımda: öne çıkan alanlar fosforlu kalemle her seferinde yeniden çizilir
     gsap.utils.toArray(".about-text mark").forEach((m, i) => {
-      ScrollTrigger.create({ trigger: m, start: "top 85%", once: true, onEnter: () => setTimeout(() => m.classList.add("is-in"), 300 + i * 250) });
+      let t;
+      onView(m,
+        () => { clearTimeout(t); t = setTimeout(() => m.classList.add("is-in"), 300 + i * 250); },
+        () => { clearTimeout(t); m.classList.remove("is-in"); },
+        "top 85%");
     });
 
     return () => document.body.classList.remove("js-anim");
