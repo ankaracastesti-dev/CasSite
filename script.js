@@ -50,3 +50,96 @@ if (waBar && "IntersectionObserver" in window) {
 
 // 4) Alt bilgideki yılı otomatik güncelle
 document.getElementById("yil").textContent = new Date().getFullYear();
+
+// 5) Animasyonlar (GSAP + ScrollTrigger, "js" klasöründe)
+//    İçerik varsayılan olarak görünür; sadece animasyon çalışabildiğinde gizlenip açılır.
+//    "Hareketi azalt" ayarı açık olan ziyaretçilere animasyon gösterilmez.
+if (window.gsap && window.ScrollTrigger) {
+  gsap.registerPlugin(ScrollTrigger);
+  const mm = gsap.matchMedia();
+
+  mm.add("(prefers-reduced-motion: no-preference)", () => {
+    document.body.classList.add("js-anim");
+
+    // Açılış: başlık satır satır, sonra metin ve düğmeler; PASS blokları tek tek yerine oturur
+    const intro = gsap.timeline({ defaults: { ease: "power4.out" } });
+    intro
+      .from(".hero h1 .line > span", { yPercent: 105, duration: 1.1, stagger: 0.12 })
+      .from(".hero .intro", { y: 22, autoAlpha: 0, duration: 0.8, stagger: 0.12 }, "-=0.7")
+      .from(".tile", {
+        y: 90, autoAlpha: 0, duration: 1, stagger: 0.12, ease: "back.out(1.4)",
+        rotation: (i) => [-14, 12, 10, -12][i]
+      }, 0.25);
+
+    // Bloklar yerine oturduktan sonra hafifçe süzülür
+    gsap.utils.toArray(".tile").forEach((tile, i) => {
+      gsap.to(tile, { y: "-=7", duration: 2.4 + i * 0.3, ease: "sine.inOut", yoyo: true, repeat: -1, delay: 1.4 + i * 0.2 });
+    });
+
+    // Arka plandaki büyük yıldız kaydırdıkça yavaşça döner
+    gsap.to(".hero-mark", {
+      rotation: "+=60", ease: "none",
+      scrollTrigger: { trigger: ".hero", start: "top top", end: "bottom top", scrub: 1 }
+    });
+
+    // Üstteki çizgi sayfa boyunca uzar, ucundaki yıldız onunla ilerler
+    gsap.set(".progress-star", { opacity: 1 });
+    gsap.timeline({ scrollTrigger: { trigger: document.body, start: "top top", end: "bottom bottom", scrub: 0.4 } })
+      .to(".progress-fill", { scaleX: 1, ease: "none" }, 0)
+      .to(".progress-star", { left: "100%", rotation: 360, ease: "none" }, 0);
+
+    // Bölümler ekrana girerken yumuşakça belirir
+    gsap.set(".reveal", { autoAlpha: 0, y: 36 });
+    ScrollTrigger.batch(".reveal", {
+      start: "top 88%",
+      once: true,
+      onEnter: (batch) => gsap.to(batch, { autoAlpha: 1, y: 0, duration: 0.85, stagger: 0.12, ease: "power3.out", overwrite: true })
+    });
+
+    // "Tanıdık geliyor mu?": veli cümleleri mesaj balonu gibi tek tek gelir, önce "yazıyor..." noktaları
+    const bubbles = gsap.utils.toArray(".quotes li");
+    gsap.set(bubbles, { autoAlpha: 0, scale: 0.7, y: 14 });
+    const chat = gsap.timeline({ paused: true });
+    bubbles.forEach((li) => {
+      chat
+        .add(() => li.classList.add("is-typing"))
+        .to(li, { autoAlpha: 1, scale: 1, y: 0, duration: 0.45, ease: "back.out(1.8)" })
+        .add(() => li.classList.remove("is-typing"), "+=0.45");
+    });
+    ScrollTrigger.create({ trigger: ".quotes", start: "top 80%", once: true, onEnter: () => chat.play() });
+
+    // Süreç ikonları ve "Neden" çizgileri ekrana girince bir kez oynar
+    gsap.utils.toArray(".proc-icon, .why-list li").forEach((el) => {
+      ScrollTrigger.create({ trigger: el, start: "top 85%", once: true, onEnter: () => el.classList.add("is-in") });
+    });
+    gsap.from(".why-list li", {
+      x: -24, autoAlpha: 0, duration: 0.7, stagger: 0.12, ease: "power3.out",
+      scrollTrigger: { trigger: ".why-list", start: "top 80%" }
+    });
+
+    // Yol haritası: kaydırdıkça çizgi dolar, adımlar sırayla yanar
+    const steps = gsap.utils.toArray(".steps li");
+    gsap.fromTo(".steps-line-fill", { scaleX: 0 }, {
+      scaleX: 1, ease: "none",
+      scrollTrigger: {
+        trigger: ".steps", start: "top 75%", end: "bottom 55%", scrub: 0.5,
+        onUpdate: (self) => {
+          steps.forEach((li, i) => li.classList.toggle("is-lit", self.progress >= i / steps.length + 0.02 || (i === 0 && self.progress > 0)));
+        }
+      }
+    });
+    ScrollTrigger.create({ trigger: ".steps", start: "top 75%", onEnter: () => steps[0].classList.add("is-lit") });
+
+    // Hakkımda fotoğrafı aşağıdan yukarı açılır
+    gsap.fromTo(".about-photo img",
+      { clipPath: "inset(100% 0 0 0 round 20px)", scale: 1.1 },
+      { clipPath: "inset(0% 0 0 0 round 20px)", scale: 1, duration: 1.3, ease: "power3.out",
+        scrollTrigger: { trigger: ".about-photo", start: "top 80%" } }
+    );
+
+    return () => document.body.classList.remove("js-anim");
+  });
+
+  // Fotoğraflar ve yazı tipleri yüklenince konumları yeniden hesapla
+  window.addEventListener("load", () => ScrollTrigger.refresh());
+}

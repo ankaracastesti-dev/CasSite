@@ -363,10 +363,11 @@ a:hover { color: var(--forest); text-decoration-thickness: 2px; }
   column-gap: 20px;
   align-content: start;
 }
-.process > :not(.mini-star) { grid-column: 2; }
-.mini-star { grid-row: 1 / span 3; width: 64px; height: 64px; }
-.mini-star use { fill: var(--mint); }
-.mini-star .on { fill: var(--green); }
+.process > :not(.proc-icon) { grid-column: 2; }
+.proc-icon { grid-row: 1 / span 3; width: 64px; height: 64px; overflow: visible; transition: transform 0.4s var(--ease-out); }
+.process { transition: transform 0.4s var(--ease-out), box-shadow 0.4s; }
+.process:hover { transform: translateY(-4px); box-shadow: 0 4px 8px rgb(15 42 32 / 0.06), 0 24px 40px -18px rgb(15 42 32 / 0.3); }
+.process:hover .proc-icon { transform: scale(1.08) rotate(-4deg); }
 .process h3 { color: var(--forest); margin-bottom: 0.4em; }
 .process p { color: var(--ink-soft); }
 
@@ -422,15 +423,7 @@ a:hover { color: var(--forest); text-decoration-thickness: 2px; }
   color: var(--ink);
   font: 500 1.4rem var(--font-display);
 }
-.steps li:not(:last-child)::after {
-  content: "";
-  position: absolute;
-  top: 26px;
-  left: 66px;
-  right: -14px;
-  height: 2px;
-  background: rgb(255 255 255 / 0.2);
-}
+/* (adımları bağlayan çizgi artık .steps-line ile çiziliyor) */
 .steps h3 { font-size: 1.35rem; margin-bottom: 0.5em; }
 .steps p { color: var(--on-dark-soft); font-size: 1.02rem; }
 
@@ -568,7 +561,6 @@ a:hover { color: var(--forest); text-decoration-thickness: 2px; }
 @media (max-width: 960px) {
   .services { grid-template-columns: 1fr; gap: 36px; }
   .steps { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: 40px; }
-  .steps li:nth-child(2)::after { display: none; }
   .contact-grid { grid-template-columns: 1fr; }
   .about-inner, .split, .why { grid-template-columns: 1fr; }
   .why-head { position: static; }
@@ -610,10 +602,9 @@ a:hover { color: var(--forest); text-decoration-thickness: 2px; }
   .pass-tiles { max-width: none; gap: 10px; }
   .tile { aspect-ratio: 1.15; }
   .process { grid-template-columns: 1fr; }
-  .process > :not(.mini-star) { grid-column: 1; }
-  .mini-star { grid-row: auto; width: 52px; height: 52px; margin-bottom: 12px; }
+  .process > :not(.proc-icon) { grid-column: 1; }
+  .proc-icon { grid-row: auto; width: 52px; height: 52px; margin-bottom: 12px; }
   .steps { grid-template-columns: 1fr; }
-  .steps li::after { display: none; }
   .contact-text .btn { width: 100%; }
   .quotes-cta .btn { width: 100%; }
 }
@@ -625,4 +616,206 @@ a:hover { color: var(--forest); text-decoration-thickness: 2px; }
     animation-duration: 0.01ms !important;
     transition-duration: 0.01ms !important;
   }
+}
+
+/* =========================================================
+   Animasyonlar ve hareketli detaylar
+   (JS çalışmazsa ya da "hareketi azalt" açıksa her şey normal görünür)
+   ========================================================= */
+
+/* --- Üstte kaydırdıkça uzayan çizgi, ucunda yıldız --- */
+.progress {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -2px;
+  height: 3px;
+  overflow-x: clip;
+  overflow-y: visible;
+  pointer-events: none;
+}
+.progress-fill {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, var(--green), var(--sun));
+  transform-origin: left center;
+  transform: scaleX(0);
+}
+.progress-star {
+  position: absolute;
+  top: 50%;
+  left: 0;
+  width: 16px;
+  height: 16px;
+  margin: -8px 0 0 -8px;
+  fill: var(--sun);
+  filter: drop-shadow(0 0 4px rgb(242 181 68 / 0.8));
+  opacity: 0;
+}
+
+/* --- Giriş başlığı satır satır gelir --- */
+.hero h1 .line { display: inline-block; overflow: hidden; padding-bottom: 0.08em; vertical-align: top; }
+.hero h1 .line > span { display: inline-block; }
+
+/* --- PASS blokları: üzerine gelince kalkar --- */
+.tile { transition: box-shadow 0.4s; cursor: default; }
+.tile:hover { box-shadow: 0 34px 60px -28px rgb(0 0 0 / 0.75); }
+.tile .tile-letter { transition: transform 0.5s var(--ease-out); }
+.tile:hover .tile-letter { transform: scale(1.12) rotate(-6deg); }
+
+/* --- Düğmeler: üzerine gelince küçük bir yıldız parlar --- */
+.btn { position: relative; }
+.btn-sun::after,
+.btn-forest::after {
+  content: "";
+  position: absolute;
+  top: -7px;
+  right: 10px;
+  width: 16px;
+  height: 16px;
+  background: var(--sun);
+  clip-path: path("M8 0c.5 4.2 3.5 7.2 8 8-4.5.8-7.5 3.8-8 8C7.5 11.8 4.5 8.8 0 8 4.5 7.2 7.5 4.2 8 0Z");
+  transform: scale(0) rotate(-90deg);
+  transition: transform 0.45s var(--ease-out);
+}
+.btn-sun::after { background: var(--white); }
+.btn-sun:hover::after,
+.btn-forest:hover::after,
+.btn-sun:focus-visible::after,
+.btn-forest:focus-visible::after { transform: scale(1) rotate(0); }
+.btn:hover { transform: translateY(-2px); }
+
+/* --- "Tanıdık geliyor mu?" balonları: önce "yazıyor..." noktaları --- */
+.quotes li { position: relative; transform-origin: 0 100%; }
+.quotes li.is-typing { color: transparent; }
+.quotes li.is-typing::after {
+  content: "";
+  position: absolute;
+  left: 22px;
+  top: 50%;
+  width: 40px;
+  height: 10px;
+  margin-top: -5px;
+  background: radial-gradient(circle, var(--ink-soft) 3.5px, transparent 4px) 0 0 / 13.33px 10px repeat-x;
+  animation: typing 0.6s ease-in-out infinite alternate;
+}
+@keyframes typing { from { opacity: 0.3; } to { opacity: 1; } }
+
+/* --- Süreç ikonları (ekrana girince bir kez oynar) --- */
+.proc-icon { fill: none; stroke: var(--green); stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
+
+.pi-plan .route { stroke-dasharray: 4 6; }
+.pi-plan .node { fill: var(--mint); }
+.pi-plan .flag { fill: var(--sun); stroke: var(--forest); stroke-width: 2.5; }
+.pi-plan.is-in .route { animation: route 1.6s ease-out; }
+.pi-plan.is-in .node { animation: pop 0.5s var(--ease-out) backwards; }
+.pi-plan.is-in .node + .node { animation-delay: 0.6s; }
+.pi-plan.is-in .flag { transform-origin: 54px 26px; animation: pop 0.6s var(--ease-out) 1.2s backwards; }
+@keyframes route { from { stroke-dashoffset: 120; opacity: 0.2; } }
+@keyframes pop { from { transform: scale(0); } }
+.pi-plan .node, .pi-seq .sq { transform-box: fill-box; transform-origin: center; }
+
+.pi-focus .ring { stroke-width: 2.5; }
+.pi-focus .r1 { stroke: var(--line); }
+.pi-focus .core { fill: var(--sun); stroke: var(--forest); stroke-width: 2; }
+.pi-focus .distract { fill: var(--ink-soft); stroke: none; opacity: 0; }
+.pi-focus.is-in .distract { animation: distract 1.8s ease-out; }
+.pi-focus.is-in .ring { transform-origin: 32px 32px; animation: focus-in 1.2s var(--ease-out) 0.5s backwards; }
+.pi-focus.is-in .r2 { animation-delay: 0.7s; }
+.pi-focus.is-in .core { transform-origin: 32px 32px; animation: pop 0.6s var(--ease-out) 1.2s backwards; }
+@keyframes distract { 0%, 40% { opacity: 0.8; } 100% { opacity: 0; } }
+@keyframes focus-in { from { transform: scale(1.6); opacity: 0; } }
+
+.pi-whole .pc { fill: var(--mint); stroke: var(--green); stroke-width: 2.5; }
+.pi-whole .p4 { fill: var(--sun); stroke: var(--forest); }
+.pi-whole.is-in .pc { animation: assemble 1.1s var(--ease-out) backwards; }
+.pi-whole.is-in .p1 { --dx: -10px; --dy: -10px; --r: -12deg; }
+.pi-whole.is-in .p2 { --dx: 12px; --dy: -8px; --r: 10deg; animation-delay: 0.12s; }
+.pi-whole.is-in .p3 { --dx: -8px; --dy: 12px; --r: 8deg; animation-delay: 0.24s; }
+.pi-whole.is-in .p4 { --dx: 12px; --dy: 10px; --r: -10deg; animation-delay: 0.36s; }
+.pi-whole .pc { transform-box: fill-box; transform-origin: center; }
+@keyframes assemble { from { transform: translate(var(--dx), var(--dy)) rotate(var(--r)); opacity: 0; } }
+
+.pi-seq .sq { fill: var(--mint); stroke: var(--green); stroke-width: 2.5; }
+.pi-seq .s3 { fill: var(--sun); stroke: var(--forest); }
+.pi-seq .arrow { stroke: var(--forest); stroke-width: 2.5; stroke-dasharray: 70; }
+.pi-seq.is-in .sq { animation: pop 0.45s var(--ease-out) backwards; }
+.pi-seq.is-in .s2 { animation-delay: 0.35s; }
+.pi-seq.is-in .s3 { animation-delay: 0.7s; }
+.pi-seq.is-in .arrow { animation: draw 1.2s ease-out 0.2s backwards; }
+@keyframes draw { from { stroke-dashoffset: 70; } }
+
+/* --- "Neden" maddeleri: üst çizgi soldan sağa çizilir --- */
+.why-list li { position: relative; }
+.why-list li::before {
+  content: "";
+  position: absolute;
+  top: -1px;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: var(--green);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 1.1s var(--ease-out);
+}
+.why-list li.is-in::before { transform: scaleX(1); }
+
+/* --- Yol haritası: kaydırdıkça dolan çizgi, sırayla yanan adımlar --- */
+.steps-wrap { position: relative; }
+.steps-line {
+  position: absolute;
+  top: 25px;
+  left: 26px;
+  right: 26px;
+  height: 3px;
+  background: rgb(255 255 255 / 0.18);
+  border-radius: 3px;
+  overflow: hidden;
+}
+.steps-line-fill {
+  position: absolute;
+  inset: 0;
+  background: var(--sun);
+  transform-origin: left;
+  transform: scaleX(1);
+}
+.steps li::before { z-index: 1; transition: background-color 0.4s, color 0.4s, transform 0.5s var(--ease-out), box-shadow 0.4s; }
+.js-anim .steps li::before { background: var(--forest); color: var(--sun); box-shadow: inset 0 0 0 2px var(--sun); }
+.js-anim .steps li.is-lit::before { background: var(--sun); color: var(--ink); transform: scale(1.12); box-shadow: 0 0 0 6px rgb(242 181 68 / 0.25); }
+.js-anim .steps li { transition: opacity 0.5s; }
+.js-anim .steps li:not(.is-lit) { opacity: 0.55; }
+
+/* --- Hakkımda fotoğrafı --- */
+.about-inner { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); align-items: center; }
+.about-photo { margin: 0; position: relative; }
+.about-photo img {
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow);
+}
+.about-photo::after {
+  /* logodaki yıldız, fotoğrafın köşesinde */
+  content: "";
+  position: absolute;
+  right: -14px;
+  top: -14px;
+  width: 44px;
+  height: 44px;
+  background: var(--sun);
+  clip-path: path("M22 0c1.3 11.6 9.7 20 22 22-12.3 2-20.7 10.4-22 22C20.7 32.4 12.3 24 0 22 12.3 20 20.7 11.6 22 0Z");
+  animation: twinkle 3.5s ease-in-out infinite;
+}
+@keyframes twinkle { 0%, 100% { transform: scale(1) rotate(0); } 50% { transform: scale(0.8) rotate(45deg); } }
+
+@media (max-width: 960px) {
+  .steps-line { display: none; }
+  .about-photo { max-width: 420px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .js-anim .steps li:not(.is-lit) { opacity: 1; }
+  .about-photo::after { animation: none; }
 }
