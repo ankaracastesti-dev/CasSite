@@ -821,68 +821,6 @@ a:hover { color: var(--forest); text-decoration-thickness: 2px; }
 }
 
 /* =========================================================
-   PASS açılımı
-   ========================================================= */
-.acronym {
-  position: relative;
-  margin-top: clamp(36px, 5vw, 56px);
-  padding: clamp(20px, 4vw, 44px) clamp(20px, 4vw, 52px);
-  background:
-    radial-gradient(70% 90% at 100% 0%, rgb(242 181 68 / 0.14), transparent 60%),
-    var(--forest);
-  border-radius: var(--radius-lg);
-  color: var(--on-dark);
-  overflow: hidden;
-}
-.ac-row {
-  display: grid;
-  grid-template-columns: clamp(58px, 8vw, 104px) minmax(0, 1fr);
-  align-items: center;
-  gap: clamp(12px, 2.4vw, 32px);
-  padding: clamp(8px, 1.2vw, 14px) 0;
-}
-.ac-row + .ac-row { border-top: 1px solid rgb(255 255 255 / 0.1); }
-.ac-letter {
-  font: 500 clamp(3.4rem, 2.2rem + 5vw, 6.4rem)/0.9 var(--font-display);
-  text-align: center;
-  transition: scale 0.5s var(--ease-out), rotate 0.5s var(--ease-out);   /* GSAP "transform" ile çakışmasın */
-}
-.ac-p  { --ac: #bfe6cf; }
-.ac-a  { --ac: var(--sun); }
-.ac-s1 { --ac: #5cc796; }
-.ac-s2 { --ac: #ffffff; }
-.ac-letter, .ac-en b { color: var(--ac); }
-.ac-body { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 18px; }
-.ac-en {
-  font: 400 clamp(1.45rem, 1.05rem + 1.8vw, 2.5rem)/1.1 var(--font-display);
-  letter-spacing: -0.01em;
-}
-.ac-en b { font-weight: 600; }
-.ac-line {
-  flex: 1 1 40px;
-  min-width: 32px;
-  max-width: 160px;
-  height: 2px;
-  background: linear-gradient(90deg, var(--ac), rgb(255 255 255 / 0.15));
-  transform-origin: left center;
-}
-.ac-tr {
-  font: 700 clamp(1.02rem, 0.95rem + 0.4vw, 1.25rem)/1.2 var(--font-body);
-  padding: 7px 14px;
-  border-radius: 999px;
-  background: rgb(255 255 255 / 0.1);
-  border: 1px solid rgb(255 255 255 / 0.16);
-  white-space: nowrap;
-}
-.ac-row:hover .ac-letter { scale: 1.1; rotate: -4deg; }
-
-@media (max-width: 560px) {
-  .ac-body { flex-direction: column; align-items: flex-start; gap: 8px; }
-  .ac-line { display: none; }
-  .ac-tr { white-space: normal; }
-}
-
-/* =========================================================
    Hakkımda (uzun metin)
    ========================================================= */
 .about-inner { align-items: start; }
@@ -927,3 +865,36 @@ a:hover { color: var(--forest); text-decoration-thickness: 2px; }
 @media (max-width: 960px) {
   .about-inner { grid-template-columns: 1fr; }   /* telefonda fotoğraf üstte, yazı altta */
 }
+
+/* =========================================================
+   Girişteki PASS kareleri: büyük harf + kelimenin devamı
+   (P + lanning = Planning), altında Türkçesi
+   ========================================================= */
+.tile-word {
+  display: flex;
+  align-items: baseline;          /* büyük harf ile kelimenin devamı aynı çizgide */
+  gap: 0.02em;
+}
+.tile .tile-letter { flex: none; }
+.tile-rest {
+  display: inline-flex;
+  flex-direction: column;          /* "Processing" alta geçer, ilk satır harfle hizalı kalır */
+  font: 500 clamp(1rem, 0.75rem + 0.9vw, 1.4rem)/1.1 var(--font-display);
+  letter-spacing: -0.01em;
+  min-width: 0;
+}
+.tile-rest > span:nth-child(2) { font-size: 0.86em; opacity: 0.85; }
+.tile-name { line-height: 1.2; }
+@media (max-width: 560px) {
+  .tile { aspect-ratio: auto; min-height: 150px; }
+  .tile-rest { font-size: 0.98rem; }
+}
+
+/* Yazılar karenin genişliğine göre ölçeklenir, böylece her ekranda kareye sığar */
+.tile { container-type: inline-size; }
+@container (min-width: 1px) {
+  .tile-word .tile-letter { font-size: 36cqi; }
+  .tile-rest { font-size: 10.5cqi; }
+  .tile-name { font-size: max(0.85rem, 7.6cqi); }
+}
+.tile { padding: clamp(14px, 1.6vw, 22px); }

@@ -20,7 +20,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Next:ital,wght@0,400;0,600;0,700;1,400&family=Literata:opsz,wght@7..72,400;7..72,500;7..72,600&display=swap" rel="stylesheet">
 
-  <link rel="stylesheet" href="style.css?v=5">
+  <link rel="stylesheet" href="style.css?v=6">
 
   <!-- Google'ın hizmeti tanıması için yapılandırılmış bilgi -->
   <script type="application/ld+json">
@@ -94,11 +94,23 @@
         </div>
 
         <!-- PASS: dört bilişsel sürecin baş harfleri -->
-        <div class="pass-tiles" aria-label="PASS: Planlama, Dikkat, Eş zamanlılık, Ardıllık" role="img">
-          <div class="tile tile-p"><span class="tile-letter">P</span><span class="tile-name">Planlama</span></div>
-          <div class="tile tile-a"><span class="tile-letter">A</span><span class="tile-name">Dikkat</span></div>
-          <div class="tile tile-s1"><span class="tile-letter">S</span><span class="tile-name">Eş zamanlılık</span></div>
-          <div class="tile tile-s2"><span class="tile-letter">S</span><span class="tile-name">Ardıllık</span></div>
+        <div class="pass-tiles" role="img" aria-label="PASS: Planning (Planlama), Attention (Dikkat), Simultaneous Processing (Eş Zamanlı İşlemleme), Successive Processing (Ardıl İşlemleme)">
+          <div class="tile tile-p">
+            <span class="tile-word"><span class="tile-letter">P</span><span class="tile-rest" lang="en"><span>lanning</span></span></span>
+            <span class="tile-name">Planlama</span>
+          </div>
+          <div class="tile tile-a">
+            <span class="tile-word"><span class="tile-letter">A</span><span class="tile-rest" lang="en"><span>ttention</span></span></span>
+            <span class="tile-name">Dikkat</span>
+          </div>
+          <div class="tile tile-s1">
+            <span class="tile-word"><span class="tile-letter">S</span><span class="tile-rest" lang="en"><span>imultaneous</span><span>Processing</span></span></span>
+            <span class="tile-name">Eş Zamanlı İşlemleme</span>
+          </div>
+          <div class="tile tile-s2">
+            <span class="tile-word"><span class="tile-letter">S</span><span class="tile-rest" lang="en"><span>uccessive</span><span>Processing</span></span></span>
+            <span class="tile-name">Ardıl İşlemleme</span>
+          </div>
         </div>
       </div>
     </section>
@@ -148,42 +160,6 @@
           </div>
           <div class="split-body">
             <p>PASS Bilişsel Değerlendirme Kuramı, bilişsel süreçleri dört ana alanda inceleyen bir teoridir: Planlama, Dikkat, Eş zamanlı (simultane) ve Ardıl (sıralama) işlemler. Öğrenme, düşünme ve problem çözme süreçlerini anlamamıza yardımcı olur.</p>
-          </div>
-        </div>
-
-        <!-- PASS kısaltmasının açılımı: harfler alt alta PASS yazar, her harften İngilizce adı ve Türkçesi açılır -->
-        <div class="acronym" role="list" aria-label="PASS kısaltmasının açılımı">
-          <div class="ac-row ac-p" role="listitem">
-            <span class="ac-letter" aria-hidden="true">P</span>
-            <span class="ac-body">
-              <span class="ac-en" lang="en"><b>P</b>lanning</span>
-              <span class="ac-line" aria-hidden="true"></span>
-              <span class="ac-tr">Planlama</span>
-            </span>
-          </div>
-          <div class="ac-row ac-a" role="listitem">
-            <span class="ac-letter" aria-hidden="true">A</span>
-            <span class="ac-body">
-              <span class="ac-en" lang="en"><b>A</b>ttention</span>
-              <span class="ac-line" aria-hidden="true"></span>
-              <span class="ac-tr">Dikkat</span>
-            </span>
-          </div>
-          <div class="ac-row ac-s1" role="listitem">
-            <span class="ac-letter" aria-hidden="true">S</span>
-            <span class="ac-body">
-              <span class="ac-en" lang="en"><b>S</b>imultaneous Processing</span>
-              <span class="ac-line" aria-hidden="true"></span>
-              <span class="ac-tr">Eş Zamanlı İşlemleme</span>
-            </span>
-          </div>
-          <div class="ac-row ac-s2" role="listitem">
-            <span class="ac-letter" aria-hidden="true">S</span>
-            <span class="ac-body">
-              <span class="ac-en" lang="en"><b>S</b>uccessive Processing</span>
-              <span class="ac-line" aria-hidden="true"></span>
-              <span class="ac-tr">Ardıl İşlemleme</span>
-            </span>
           </div>
         </div>
 
@@ -408,6 +384,6 @@
   <!-- Animasyon kütüphanesi (GSAP) sitenin içinde duruyor, dışarıya bağlı değil -->
   <script src="js/gsap.min.js" defer></script>
   <script src="js/ScrollTrigger.min.js" defer></script>
-  <script src="script.js?v=5" defer></script>
+  <script src="script.js?v=6" defer></script>
 </body>
 </html>

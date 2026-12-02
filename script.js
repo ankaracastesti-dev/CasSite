@@ -69,7 +69,9 @@ if (window.gsap && window.ScrollTrigger) {
       .from(".tile", {
         y: 90, autoAlpha: 0, duration: 1, stagger: 0.12, ease: "back.out(1.4)",
         rotation: (i) => [-14, 12, 10, -12][i]
-      }, 0.25);
+      }, 0.25)
+      // Kelimenin devamı harften dışarı doğru açılır: P → Planning
+      .fromTo(".tile-rest", { clipPath: "inset(0 100% 0 0)" }, { clipPath: "inset(0 0% 0 0)", duration: 0.9, stagger: 0.15, ease: "power2.out" }, 1.05);
 
     // Bloklar yerine oturduktan sonra hafifçe süzülür
     gsap.utils.toArray(".tile").forEach((tile, i) => {
@@ -136,15 +138,6 @@ if (window.gsap && window.ScrollTrigger) {
       { clipPath: "inset(0% 0 0 0 round 20px)", scale: 1, duration: 1.3, ease: "power3.out",
         scrollTrigger: { trigger: ".about-photo", start: "top 80%" } }
     );
-
-    // PASS açılımı: harfler gelir, her harften İngilizce adı açılır, ardından Türkçesi belirir
-    const ac = gsap.timeline({ scrollTrigger: { trigger: ".acronym", start: "top 75%" } });
-    ac.from(".ac-letter", { yPercent: 60, autoAlpha: 0, duration: 0.7, stagger: 0.12, ease: "back.out(1.6)" });
-    gsap.utils.toArray(".ac-row").forEach((row, i) => {
-      ac.fromTo(row.querySelector(".ac-en"), { clipPath: "inset(0 100% 0 0)" }, { clipPath: "inset(0 0% 0 0)", duration: 0.8, ease: "power2.out" }, 0.45 + i * 0.22)
-        .from(row.querySelector(".ac-line"), { scaleX: 0, duration: 0.5, ease: "power2.out" }, ">-0.25")
-        .from(row.querySelector(".ac-tr"), { x: -14, autoAlpha: 0, duration: 0.5, ease: "power2.out" }, ">-0.2");
-    });
 
     // Hakkımda: öne çıkan alanlar fosforlu kalemle çiziliyormuş gibi işaretlenir
     gsap.utils.toArray(".about-text mark").forEach((m, i) => {
